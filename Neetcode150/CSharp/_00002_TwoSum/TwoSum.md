@@ -34,7 +34,6 @@ Constraints:
 Only one valid answer exists.
 
 ## Explanation
-
 Two sum is a problem that requires understanding of both how a dictionary/map works fundamentally as well as how to do an early return. In this solution we use the fact that we know the end sum we need to pre-emptively put the expected value in the map already so we can quickly look up whether we have found the solution. It passes through the array (or part of the array) once for O(n) time complexity which is necessary when you need to check elements and have unsorted data. It has however a memory complexity also of O(n).
 
 ## Alternatives
