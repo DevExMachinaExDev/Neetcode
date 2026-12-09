@@ -47,3 +47,7 @@ Constraints:
 board.length == 9
 board[i].length == 9
 board[i][j] is a digit 1-9 or '.'.
+
+## Explanation
+This one is all about how much work we can do on a single visit to an element. Getting an O(n) time visiting every array element is not too hard but its tempting to do this by doing three sets of checks, first running through for the horizontal, then the vertical then the box. By trading a little memory we are able to stor values so that we can do all of the checks and/or storage as we visit an element so that we only have to traverse the array once. This solution makes use of that. It traverses horizontally so we only need to store the 9 values to check against for each row then we can check the boxes in rows of 3 so we just store a 3 * 9 array for that and we unfortunately need to store the full 9 * 9 bools to check the columns as we only know them once we reach the end. This solution is technically time complexity O(1) and O(1) space complexity. Mainly due to the sudoku being the same size every time but really we are visiting every element once so its a little deceptive.
+
