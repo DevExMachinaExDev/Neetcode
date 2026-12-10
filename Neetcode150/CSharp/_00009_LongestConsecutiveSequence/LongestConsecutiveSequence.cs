@@ -28,4 +28,31 @@ public class Solution
 
         return longest;
     }
+
+    public int LongestConsecutiveSorted(int[] nums)
+    {
+        if (nums.Length == 0)
+            return 0;
+
+        Array.Sort(nums);
+
+        int longest = 1;
+        int currentLength = 1;
+
+        for (int i = 1; i < nums.Length; i++)
+        {
+            if (nums[i] == nums[i - 1])
+                continue;
+
+            if (nums[i] == nums[i - 1] + 1)
+                currentLength++;
+            else
+            {
+                longest = Math.Max(longest, currentLength);
+                currentLength = 1;
+            }
+        }
+
+        return Math.Max(longest, currentLength);
+    }
 }
